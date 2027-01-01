@@ -1169,7 +1169,7 @@ html.pin .kpi{border:0;border-radius:22px;background:var(--pb)}html.pin .kpi .kv
 html.pin .rk-hb{font-family:inherit;font-weight:700;font-size:14px;letter-spacing:0;border:0;border-radius:999px;background:rgb(255 255 255/.86);color:#271629;-webkit-text-fill-color:#271629;text-shadow:none;vertical-align:middle;padding:5px 12px}
 /* Kopf: Himmelsbild mit Titel */
 html.pin .vh:not(.vh-s){position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:232px;margin:0 0 12px;padding:14px;border-radius:32px;overflow:hidden;background:var(--soft)}
-html.pin .vh.tall{min-height:min(52vh,440px)}
+html.pin .kto .vh:not(.vh-s){min-height:132px}html.pin .vh.tall{min-height:min(52vh,440px)}
 html.pin .vh .sky{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:50% 62%}
 html.pin .vh .sky::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,var(--scr,rgb(66 24 62/.74)) 88%)}
 html.pin .vh .sky-tag,html.pin .vh .sky-berge{--scr:rgb(18 48 96/.78)}html.pin .vh .sky-wiese{--scr:rgb(16 66 32/.8)}
@@ -2071,7 +2071,7 @@ function head(title,lede='',gear=true,cls=''){const v=VIEW_NOW(),k=v==='alltag'&
   const pin=styleV()==='pin'&&title;const pic=pin?`<div class="sky sky-${skyOf(k)}" aria-hidden="true"></div>`:['trading','koerper','ziele','tagebuch','alltag','kochen','heute'].includes(k)?ill(k==='alltag'?'alltag':k):'';
   return`<header class="vh${title?'':' vh-s'}${pin&&v==='heute'?' tall':''}" style="--hc:${c}">${vhRow(gear)}${title?`<h1${cls?` class="${cls}"`:''}>${title}</h1>`:''}${lede?`<p class="lede">${lede}</p>`:''}${pic}</header>`}
 function banner(){let h='';
-  if(demo())h+=`<div class="demo-bar"><p><b>Beispiel-App.</b> Schau dich um, so sieht sie nach ein paar Wochen aus.</p><div class="btns"><button class="pri" data-act="setup-start">Eigene App einrichten</button><button type="button" class="ghost sbtn" data-act="lang-tog" data-notr>${enOn?'Deutsch':'English'}</button></div></div>`;
+  const kto=!ONCL&&view==='einstellungen'&&setPg==='konto';if(demo()&&!kto)h+=`<div class="demo-bar"><p><b>Beispiel-App.</b> Schau dich um, so sieht sie nach ein paar Wochen aus.</p><div class="btns"><button class="pri" data-act="setup-start">Eigene App einrichten</button><button type="button" class="ghost sbtn" data-act="lang-tog" data-notr>${enOn?'Deutsch':'English'}</button></div></div>`;
   if(mode==='local'&&!localOk()&&!demo())h+=`<div class="note"><p>${ONCL?'Ohne Claude-Konto speichert die App alles nur in diesem Browser. Öffne sie deshalb immer auf demselben Weg, zum Beispiel über ein Lesezeichen in Safari. In einem anderen Browser oder in WhatsApp startet sie leer. Mach ab und zu ein Backup unter Einstellungen → Daten.':'Deine Daten bleiben privat auf diesem Gerät, in diesem Browser. Öffne die App deshalb immer auf demselben Weg, am besten über das Symbol auf deinem Home-Bildschirm. Mach ab und zu ein Backup unter Einstellungen → Daten.'}</p><button class="ghost" data-act="local-ok">Verstanden</button></div>`;
   if(mode==='local'&&localOk()&&!demo()&&!isEmpty()){let last=0,snz=0;try{last=+localStorage.getItem('mf.lastBackup')||0;snz=+localStorage.getItem('mf.bkSnooze')||0;if(!last){last=+localStorage.getItem('mf.firstUse')||0;if(!last){last=Date.now();localStorage.setItem('mf.firstUse',String(last))}}}catch(e){}
     const days=Math.floor((Date.now()-last)/864e5);if(days>=7&&Date.now()>snz)h+=`<div class="note"><p><b>Zeit für ein Backup.</b> Deine Daten liegen nur in diesem Browser${days<365?`, das letzte Backup ist ${days} Tage her`:''}. Ein Backup dauert 2 Sekunden.</p><div class="btns"><button class="pri" data-act="backup-dl">Backup herunterladen</button><button class="ghost" data-act="backup-later">Später</button></div></div>`}
@@ -2806,7 +2806,7 @@ const sbtn=()=>`<button class="pri" style="margin-top:14px">Speichern</button>`;
 const sForm=inner=>`<form data-form="settings" class="panel setup">${inner}${sbtn()}</form>`;
 const sPart=(p,h=true)=>p?`${h?`<h3 class="sp-h">${p.t}</h3>${p.sub?`<p class="mute small sp-s">${p.sub}</p>`:''}`:''}${p.b}`:'';
 function setPage(k){const st=cfg(),ar=st.areas||{},M=mgParts(),P=SETP[k];let b='';
-  if(k==='konto')b=accPage();
+  if(k==='konto')return`<div class="kto"><a class="sback" href="#einstellungen">${svgI('chev',18,2.2)}<span>Einstellungen</span></a>`+head(ses?P.t:(enOn?'Your account':'Dein Konto'),ses?P.s:'',false)+accPage()+'</div>';
   else if(k==='plan')b=sPart(M['s-plan'],false)+`<section class="panel" style="margin-top:16px"><h3>Plan neu erstellen</h3><p class="small">Geh die Einrichtung nochmal durch: Aktivitäten, eigene Namen und Zeiten. Dein Plan wird dann neu erstellt, deine Einträge bleiben.</p><button class="ghost" data-act="setup-again">Einrichtung erneut öffnen</button></section>`;
   else if(k==='zeiten'){const wkS=weekOf(rPlan());b=sForm(`<h3 id="s-week">Arbeit oder Schule</h3>
 <p class="mute small" style="margin:0 0 8px">Hak die Tage an, an denen du arbeitest oder Schule hast, und stell für jeden Tag die Zeit ein.</p>
