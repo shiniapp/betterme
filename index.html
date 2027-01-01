@@ -4860,6 +4860,24 @@ function tNav(){const bar=document.querySelector('.tabbar');if(!bar)return;let n
 function tnBind(n){let x0=null,y0=0;n.addEventListener('touchstart',e=>{e.stopPropagation();x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
   n.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0;x0=null;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(t.clientY-y0)){e.preventDefault();n.dataset.d=dx<0?'nx':'pv';tStep(dx<0?1:-1)}})}
 
+/* Seiten wechseln durch Wischen auf der ganzen Seite. Alles, was selbst quer bedient wird, bleibt aussen vor */
+(()=>{const M=()=>document.querySelector('main');let x0=0,y0=0,t0=0,dx=0,on=0;
+  const off=e=>{if(!toughV()||e.touches.length!==1||!$('#sheet').hidden||document.getElementById('ob')||document.getElementById('tour')||document.querySelector('.stk-ov')||matchMedia('(min-width:900px)').matches||/fx-on|story-on|in-setup|noscroll/.test(document.body.className))return true;
+    const x=e.touches[0].clientX;if(x<22||x>innerWidth-22)return true;const m=M();let n=e.target;if(!m||!m.contains(n))return true;
+    if(n.closest('input,textarea,select,.swc,.fig svg,[data-noswipe],[draggable=true]'))return true;
+    for(;n&&n!==m;n=n.parentElement)if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(getComputedStyle(n).overflowX))return true;return false};
+  const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('touchstart',e=>{if(on===2)back();on=off(e)?0:1;if(on){x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0}},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!on)return;if(e.touches.length>1){if(on===2)back();on=0;return}const a=e.touches[0].clientX-x0,b=e.touches[0].clientY-y0;
+    if(on===1){if(Math.abs(b)>9&&Math.abs(b)>=Math.abs(a)*.8){on=0;return}if(Math.abs(a)<12||Math.abs(a)<Math.abs(b)*1.4)return;on=2}
+    if(e.cancelable)e.preventDefault();dx=a;if(!calm()){const m=M();m.style.transform=`translateX(${(a*.45).toFixed(1)}px)`;m.style.opacity=String(Math.max(.45,1-Math.abs(a)/500))}},{passive:false});
+  function back(){const m=M();if(!m)return;const f=m.style.transform,o=m.style.opacity;m.style.transform='';m.style.opacity='';if(f&&!calm())m.animate([{transform:f,opacity:o},{transform:'none',opacity:1}],{duration:160,easing:'ease-out'})}
+  const end=c=>{if(on!==2){on=0;return}on=0;const go=!c&&(Math.abs(dx)>70||Math.abs(dx)>32&&Date.now()-t0<260),n=dx<0?1:-1;if(!go)return back();
+    const m=M();m.style.transform='';m.style.opacity='';const k=document.querySelector('.tn');if(k)k.dataset.d=n>0?'nx':'pv';
+    const stop=e=>{e.preventDefault();e.stopPropagation()};addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stop,{capture:true}),60);
+    tStep(n);if(!calm())requestAnimationFrame(()=>M().animate([{transform:`translateX(${n*60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'}))};
+  document.addEventListener('touchend',()=>end(false));document.addEventListener('touchcancel',()=>end(true))})();
+
 /* ---------- render ---------- */
 let rq=0,pend=false,lastVk='',pgT=0;
 function render(force){if(force){cancelAnimationFrame(rq);rq=0;doRender(true);return}if(rq)return;rq=requestAnimationFrame(()=>{rq=0;doRender()})}
