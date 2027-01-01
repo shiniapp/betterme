@@ -1,1 +1,3 @@
-# betterme
+# BetterMe
+
+Jeden Tag ein Kampf gegen dein besseres Ich.
