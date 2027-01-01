@@ -1287,12 +1287,10 @@ html.tough .vx-m{background:rgb(0 0 0/.72)!important;color:#f4efe6!important}
 html.tough .moods button:not(.on) svg{filter:grayscale(1)}html.tough .sm-i{background:var(--pb)!important;color:var(--ink)!important}
 html.tough :is(.tabtrack,.side) a:is([data-nav=trading],[data-nav=garmin],[data-nav=tagebuch],[data-nav=alltag]){display:none!important}
 html.tough .sty-tough .sty-p,.sty-tough .sty-p{font-family:"BM Barlow";font-weight:800;font-style:italic;background-color:#000;background-size:cover;background-position:60% 50%;color:#f4efe6}
-@media(min-width:900px){.hero{margin:-30px -40px 0;padding:30px 40px 24px}.tl,.tg,.tmr,.th,.duo{max-width:760px}.rkh{margin:0 0 20px;padding-left:28px}}
 html.tough .ob-w::before{background:linear-gradient(transparent,#000 78%)}html.tough .ob-wt h1{font-size:clamp(66px,23.5vw,110px);line-height:.78}html.tough .ob-wt .pri{background:var(--acc)!important;color:#000!important}html.tough .ob-c h1{font-size:50px;line-height:1}html.tough #ob .pri{border-radius:12px}html.tough #ob .ob-in,html.tough .ob-ch span,html.tough .ob-sw,html.tough .ob-d span{border-radius:10px!important}html.tough .ob-pic .obn{font-style:italic;font-size:110px}
 html.tough .drow{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:14px 0!important;margin:0!important}html.tough .drow b.num{font-family:var(--serif);font-weight:800;font-style:italic;font-size:26px;line-height:.9}
 html.tough .lv-bar i{background:var(--acc)!important}html.tough .tl+.panel{background:none;padding:0;margin-top:32px!important}html.tough .tl+.panel h3{font-size:40px;line-height:.85}
 html.tough .vxbar::after{display:none}html.tough .ob-top .lng,html.tough .ob-w>button{background:#131211!important;color:var(--ink)!important}html.tough .tl+.panel h3{font-size:34px}
-@media(min-width:900px){html.tough main .itabs,html.tough .tl+.panel{max-width:760px}html.tough .hero{margin-left:-12px;padding-left:12px}}
 html.tough .gm-st a,html.tough main p a:not(.pri){color:var(--acc)}
 
 /* Runde 2: feiner, jede Tabelle eine eigene Karte mit eigenem Motiv */
@@ -1334,7 +1332,6 @@ html.tough .tabbar>*:not(.tn){display:none!important}
 .tn button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 @media(prefers-reduced-motion:no-preference){.tn-c.nx>*{animation:tnx .22s ease-out}.tn-c.pv>*{animation:tpv .22s ease-out}@keyframes tnx{from{transform:translateX(26px);opacity:0}}@keyframes tpv{from{transform:translateX(-26px);opacity:0}}}
 .tall-p{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tall-p a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}.tall-p svg{width:22px;height:22px;color:var(--acc)}
-@media(min-width:900px){html.tough .cd,html.tough .panel,html.tough .rkh,html.tough .tb2{max-width:760px}html.tough .hero{margin-left:-12px;margin-right:-40px;padding-left:12px;min-height:360px}}
 .cd::before{background-size:cover}.cd.k-blatt::before{opacity:.75}
 .cd.k-gipfel::before,.cd.k-bloecke::before{height:232px;opacity:.9;-webkit-mask-image:linear-gradient(#000 12%,rgb(0 0 0/.42) 36%,transparent);mask-image:linear-gradient(#000 12%,rgb(0 0 0/.42) 36%,transparent)}
 .cd.k-seile::before{opacity:.7}.cd .bn span,.cd .tg-n,.cd .tg>summary b{text-shadow:0 1px 6px rgb(0 0 0/.7)}
@@ -1378,6 +1375,25 @@ html.tough .hero,html.tough .rkh{background-color:transparent}html.tough .cd::be
 
 .ap-r{display:flex;align-items:center;gap:10px;background:rgb(0 0 0/.25);border-radius:10px;padding:10px 12px;margin-top:10px}.ap-r>div{flex:1;min-width:0}.ap-r small{display:block;color:var(--mute)}.ap-r code{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all;-webkit-user-select:all}.ap-r button{flex:none}.ap-r+.gm-st{margin-top:16px}
 .hlist li{align-items:center}.h-x{margin-left:auto;flex:none;width:40px;height:40px;margin-block:-7px;margin-right:-8px;display:grid;place-items:center;background:none;border:0;color:var(--mute);cursor:pointer}.h-x:hover,.h-x:focus-visible{color:var(--ink)}
+
+.pgs{margin-top:14px}.pg-i{flex:none;width:24px;color:var(--mute)}.tm-m button.sm-row{width:100%;background:none;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}.tm-m .sm-i svg{width:19px;height:19px}.tm-m .sm-t small{display:block}.ts{display:none}
+@media(min-width:900px){
+html.tough .side>a[data-nav]{display:none}html.tough .side{overflow-y:auto}.ts{display:grid;gap:2px;margin-top:10px}.ts a{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600}.ts a svg{width:20px;height:20px;flex:none}.ts a:hover{background:var(--soft);color:var(--ink)}html.tough .ts a.on{background:var(--acc);color:#000}
+html.tough main{max-width:none;padding:30px max(40px,calc((100% - 1120px)/2)) 64px}
+html.tough main>.vh,html.tough main>.th{margin-left:0;margin-right:0}
+html.tough .hero{margin:0 0 16px;padding:22px 26px 24px;border-radius:18px;min-height:340px;overflow:hidden}
+html.tough .rkh{margin:0 0 16px;padding-left:28px}
+html.tough main .itabs{max-width:520px}
+html.tough main[data-v=tagebuch],html.tough main[data-v=einstellungen],html.tough main[data-v=rangliste],html.tough main[data-v=ich],html.tough main[data-v=heute]{padding-left:max(40px,calc((100% - 860px)/2));padding-right:max(40px,calc((100% - 860px)/2))}
+html.tough .tm-m .sm-g,html.tough .tm-m nav:first-of-type:not(:last-of-type){display:none}html.tough .tm-m{display:none}
+}
+@media(min-width:1160px){
+html.tough main:is([data-v=koerper],[data-v=ziele],[data-v=garmin]){columns:2;column-gap:16px}
+html.tough main:is([data-v=koerper],[data-v=ziele],[data-v=garmin])>:is(.vh,.th,.note,.itabs){column-span:all}
+html.tough main:is([data-v=koerper],[data-v=ziele],[data-v=garmin])>*{break-inside:avoid}
+html.tough main:is([data-v=koerper],[data-v=ziele],[data-v=garmin])>:is(.cd,.panel,.tl,details){margin:0 0 16px!important}
+}
+.pgs .arow{display:flex!important;align-items:center;gap:12px;min-height:52px}.pgs .arow>span:last-child{flex:1}.pgs .arow small{display:block}.pgs .pg-i{display:grid;place-items:center}
 </style>
 <style>body.ob-on>:not(#ob):not(.cf):not(#toast){visibility:hidden}
 #ob{position:fixed;inset:0;z-index:400;background:var(--bg);color:var(--ink);overflow:hidden}
@@ -4915,18 +4931,25 @@ function tRang(){const m=myStats(),n=m.w+m.l+m.d,t=n>=3?RK_TIERS.find(x=>m.r>=x[
   if(rkTab==='gruppe'&&!ONCL){const q=h.slice(i);return tHead(tE('Gruppe','Group'))+q.slice(0,q.indexOf('</div>')+6)+sqPage()}
   return tHead(tE('Rang','Rank'))+(rkTab==='kampf'?`<section class="rkh glut"><b>${t?t[0]:'–'}</b><div><h2>${t?esc(t[1]):tE('Noch ohne Rang','No rank yet')}</h2><p>${n>=3?tE(`${m.w} von ${n} Tagen gewonnen`,`${m.w} of ${n} days won`):tE(`Noch ${3-n} ${3-n===1?'Tag':'Tage'} bis zu deinem ersten Rang`,`${3-n} more ${3-n===1?'day':'days'} to your first rank`)}</p></div></section>`:'')+`<div class="${solo?'solo':''}">${h.slice(i)}</div>`}
 const T_V={heute:tHeute,ich:tDuell,ziele:tZiele,koerper:tKoerper,rangliste:tRang};
-const tMore=()=>{const R=[['todos',tE('To-dos','To-dos'),'check'],['gewohnheiten',tE('Gewohnheiten','Habits'),'flame'],['tagebuch',tE('Tagebuch','Journal'),'pen'],['notizen',tE('Notizen','Notes'),'book'],['garmin',ONCL?'Garmin':tE('Uhr','Watch'),'bolt'],...(isOn('trading')?[['trading','Trading','candle']]:[]),...(isOn('kochen')?[['kochen',tE('Kochen','Cooking'),'pot']]:[])];
-  return`<p class="sm-g">${tE('Weitere Seiten','More pages')}</p><nav class="panel smenu">${R.map(([h,l,i])=>`<a class="sm-row" href="#${h}"><span class="sm-i">${svgI(i,19,2)}</span><span class="sm-t"><b>${l}</b></span><span class="sm-ch" aria-hidden="true">${svgI('chev',16,2.2)}</span></a>`).join('')}</nav>`};
-const T_P=()=>[['heute',tE('Heute','Today')],['ich',duelOn()?tE('Duell','Duel'):'Plan','ich'],['koerper',tE('Körper','Body'),'koerper'],...(!isOn('koerper')&&gmList().length?[['garmin',ONCL?'Gar'+'min':tE('Uhr','Watch')]]:[]),['ziele',tE('Ziele','Goals')],['rangliste',ONCL?tE('Rang','Rank'):tE('Gruppe','Group'),ONCL?'ich':'']].filter(x=>!x[2]||isOn(x[2]));
-const T_I=k=>{if(k==='ich'&&!duelOn())k='alltag';const s=document.querySelector(`.tabtrack [data-nav="${k}"] svg:not(.lk)`);return s?s.outerHTML:''};
+const tMore=()=>{const H=new Set(T_P().map(x=>x[0])),R=T_ALL().filter(x=>!H.has(x[0]));
+  return`<div class="tm-m">${R.length?`<p class="sm-g">${tE('Weitere Seiten','More pages')}</p><nav class="panel smenu">${R.map(([h,l])=>`<a class="sm-row" href="#${h}"><span class="sm-i">${T_I(h)}</span><span class="sm-t"><b>${l}</b></span><span class="sm-ch" aria-hidden="true">${svgI('chev',16,2.2)}</span></a>`).join('')}</nav>`:''}<nav class="panel smenu"><button type="button" class="sm-row" data-act="pg-sel"><span class="sm-i">${T_GEAR}</span><span class="sm-t"><b>${tE('Seiten auf dem Handy','Pages on your phone')}</b><small>${esc(T_P().map(x=>x[1]).join(', '))}</small></span><span class="sm-ch" aria-hidden="true">${svgI('chev',16,2.2)}</span></button></nav></div>`};
+const T_STD=()=>[['heute',tE('Heute','Today')],['ich',duelOn()?tE('Duell','Duel'):'Plan','ich'],['koerper',tE('Körper','Body'),'koerper'],...(!isOn('koerper')&&gmList().length?[['garmin',ONCL?'Gar'+'min':tE('Uhr','Watch')]]:[]),['ziele',tE('Ziele','Goals')],['rangliste',ONCL?tE('Rang','Rank'):tE('Gruppe','Group'),ONCL?'ich':'']].filter(x=>!x[2]||isOn(x[2]));
+/* alle Seiten; am PC stehen sie links, am Handy waehlt man in den Einstellungen, welche in der Leiste sind */
+const T_ALL=()=>{const P=T_STD(),H=new Set(P.map(x=>x[0]));return[...P,...[['tagebuch',tE('Tagebuch','Journal')],['todos','To-dos'],['gewohnheiten',tE('Gewohnheiten','Habits')],['notizen',tE('Notizen','Notes')],['garmin',ONCL?'Gar'+'min':tE('Uhr','Watch')],...(isOn('trading')?[['trading','Trading']]:[]),...(isOn('kochen')?[['kochen',tE('Kochen','Cooking')]]:[])].filter(x=>!H.has(x[0]))]};
+const T_P=()=>{const s=cfg().pages;if(!Array.isArray(s))return T_STD();return T_ALL().filter(x=>x[0]==='heute'||s.includes(x[0]))};
+const T_K=()=>{const h=location.hash.slice(1).split('/')[0];return T_ALL().some(x=>x[0]===h)?h:view};
+const T_GEAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>';
+function pgSheet(){const on=new Set(T_P().map(x=>x[0]));
+  sheet(tE('Seiten auf dem Handy','Pages on your phone'),`<p class="mute small">${tE('Diese Seiten sind unten in der Leiste und beim Wischen dabei. Die anderen findest du weiter unter „Alle Seiten“.','These pages are in the bottom bar and when you swipe. You still find the others under “All pages”.')}</p><div class="pgs">${T_ALL().map(([h,l])=>`<label class="arow"><input type="checkbox" name="pg_${h}" ${on.has(h)?'checked':''} ${h==='heute'?'disabled':''}><span class="pg-i">${T_I(h)}</span><span><b>${l}</b>${h==='heute'?`<small>${tE('Immer dabei','Always there')}</small>`:''}</span></label>`).join('')}</div>`,
+  f=>{const p=['heute',...T_ALL().map(x=>x[0]).filter(h=>f.get('pg_'+h))],c=S.meta.find(m=>m.id==='settings')||{};put('meta',{...DEF,...c,id:'settings',pages:p});toast(tE('Gespeichert','Saved'))})}
+const T_I=k=>{if(k==='ich'&&!duelOn())k='alltag';const s=document.querySelector(`.tabtrack [data-nav="${k}"] svg:not(.lk)`);if(s)return s.outerHTML;const m={todos:'check',gewohnheiten:'flame',notizen:'book',kochen:'pot',tagebuch:'pen',garmin:'bolt',trading:'candle'}[k];return m?svgI(m,22,1.8):''};
 let tnK='';
-function tStep(n){const P=T_P(),i=P.findIndex(x=>x[0]===view),j=i<0?(n>0?1%P.length:0):(i+n+P.length)%P.length;location.hash=P[j][0]}
-function tAll(){const R=[...T_P(),['tagebuch',tE('Tagebuch','Journal')],['todos',tE('To-dos','To-dos'),'check'],['gewohnheiten',tE('Gewohnheiten','Habits'),'flame'],['notizen',tE('Notizen','Notes'),'book'],['garmin',ONCL?'Garmin':tE('Uhr','Watch')],...(isOn('trading')?[['trading','Trading']]:[]),...(isOn('kochen')?[['kochen',tE('Kochen','Cooking'),'pot']]:[]),['einstellungen',tE('Einstellungen','Settings'),'gear']],ic={todos:'check',gewohnheiten:'flame',notizen:'book',kochen:'pot'};
-  const gear='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>';
-  sheet(tE('Alle Seiten','All pages'),`<nav class="tall-p">${R.map(([h,l])=>`<a href="#${h}" data-act="tn-x">${h==='einstellungen'?gear:ic[h]?svgI(ic[h],22,1.8):T_I(h)}<span>${l}</span></a>`).join('')}</nav>`,()=>true,null,tE('Schließen','Close'))}
-function tNav(){const bar=document.querySelector('.tabbar');if(!bar)return;let n=bar.querySelector('.tn');if(!toughV()){if(n)n.remove();tnK='';return}
-  for(const[k,l]of[['ich',duelOn()?tE('Duell','Duel'):'Plan'],['rangliste',tE('Rang','Rank')]])document.querySelectorAll(`.side [data-nav="${k}"]`).forEach(a=>{const x=[...a.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim());if(x&&x.nodeValue!==l)x.nodeValue=l});
-  const P=T_P(),N=P.length,i=P.findIndex(x=>x[0]===view),c=i<0?[view,view==='alltag'?tE('Alltag','Daily'):view==='einstellungen'?tE('Optionen','Options'):enOn?trP(HEADL[view]||''):HEADL[view]||'']:P[i],l=i<0?P[0]:P[(i+N-1)%N],r=i<0?P[1%N]:P[(i+1)%N],k=[l[0],c[0],r[0],enOn].join();
+function tStep(n){const P=T_P(),i=P.findIndex(x=>x[0]===T_K()),j=i<0?(n>0?1%P.length:0):(i+n+P.length)%P.length;location.hash=P[j][0]}
+function tAll(){sheet(tE('Alle Seiten','All pages'),`<nav class="tall-p">${[...T_ALL(),['einstellungen',tE('Einstellungen','Settings')]].map(([h,l])=>`<a href="#${h}" data-act="tn-x">${h==='einstellungen'?T_GEAR:T_I(h)}<span>${l}</span></a>`).join('')}</nav><button type="button" class="ghost" data-act="pg-sel" style="width:100%;margin-top:12px">${tE('Seiten in der Leiste wählen','Choose pages in the bar')}</button>`,()=>true,null,tE('Schließen','Close'))}
+function tSide(){const s=document.querySelector('.side');if(!s)return;let n=s.querySelector('.ts');if(!toughV()){n?.remove();return}if(!n){n=document.createElement('div');n.className='ts';s.querySelector('.brand').after(n)}
+  const h=[...T_ALL(),['einstellungen',tE('Einstellungen','Settings')]].map(([h,l])=>`<a href="#${h}"${h===T_K()?' class="on" aria-current="page"':''}>${h==='einstellungen'?T_GEAR:T_I(h)}<span>${l}</span></a>`).join('');if(n.dataset.h!==h){n.dataset.h=h;n.innerHTML=h}}
+function tNav(){document.querySelector('main').dataset.v=view;tSide();const bar=document.querySelector('.tabbar');if(!bar)return;let n=bar.querySelector('.tn');if(!toughV()){if(n)n.remove();tnK='';return}
+  const P=T_P(),N=P.length,i=P.findIndex(x=>x[0]===T_K()),c=i<0?[view,view==='alltag'?tE('Alltag','Daily'):view==='einstellungen'?tE('Optionen','Options'):enOn?trP(HEADL[view]||''):HEADL[view]||'']:P[i],l=i<0?P[0]:P[(i+N-1)%N],r=i<0?P[1%N]:P[(i+1)%N],k=[l[0],c[0],r[0],enOn].join();
   if(n&&k===tnK)return;const dir=n?n.dataset.d||'':'';tnK=k;if(!n){n=document.createElement('div');n.className='tn';bar.appendChild(n);tnBind(n)}
   const A=s=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="${s<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
   n.innerHTML=`<button type="button" class="tn-s l" data-act="tn-p" aria-label="${tE('Vorherige Seite','Previous page')}: ${l[1]}">${A(-1)}<span>${l[1]}</span></button><button type="button" class="tn-c ${dir}" data-act="tn-a" aria-haspopup="dialog" aria-label="${c[1]}, ${tE('alle Seiten zeigen','show all pages')}">${T_I(c[0])}<b>${c[1]}</b></button><button type="button" class="tn-s r" data-act="tn-n" aria-label="${tE('Nächste Seite','Next page')}: ${r[1]}"><span>${r[1]}</span>${A(1)}</button>`;n.dataset.d=''}
@@ -5380,6 +5403,7 @@ document.addEventListener('click',async e=>{
   case'copy-scroll':try{await navigator.clipboard.writeText(SCROLL_URL);toast('Link kopiert')}catch(err){toast('Kopieren ging nicht. Markiere den Link von Hand.')}break;
   case'pc-start':if(dsk.perm!=='granted'){try{const r=await dsk.api.permissions.request(['full-access']);dsk.perm=r['full-access']}catch(err){}}if(dsk.perm==='granted')pcStart();else{toast('Ohne Zugriff kann die App die PC-Zeit nicht messen');render()}break;
   case'pc-stop':pcStop();break;
+  case'pg-sel':pgSheet();break;
   case'hist-del':histDel(b.dataset.d,b.dataset.k);break;
   case'undo':undoFn?.();undoFn=null;$('#toast').classList.remove('on');break;
   case'setup-start':demoBrowse=false;try{sessionStorage.removeItem('mf.demo');localStorage.setItem('mf.setupGo','1')}catch(err){}location.hash='heute';render(true);toTop();break;
