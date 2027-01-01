@@ -1377,6 +1377,7 @@ html.tough .hero,html.tough .rkh{background-color:transparent}html.tough .cd::be
 .ob-pv{height:170px;border-radius:18px;margin:20px 0 0;position:relative;overflow:hidden;isolation:isolate}.ob-pv::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--glut) 50% 46%/cover;filter:var(--rot)}.ob-pv b{position:absolute;left:16px;bottom:12px;font-family:var(--serif);font-weight:800;font-style:italic;font-size:64px;line-height:.8}.ob-pv em{position:absolute;right:16px;bottom:12px;font-family:var(--serif);font-weight:800;font-size:40px;line-height:.8;color:var(--acc)}
 
 .ap-r{display:flex;align-items:center;gap:10px;background:rgb(0 0 0/.25);border-radius:10px;padding:10px 12px;margin-top:10px}.ap-r>div{flex:1;min-width:0}.ap-r small{display:block;color:var(--mute)}.ap-r code{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all;-webkit-user-select:all}.ap-r button{flex:none}.ap-r+.gm-st{margin-top:16px}
+.hlist li{align-items:center}.h-x{margin-left:auto;flex:none;width:40px;height:40px;margin-block:-7px;margin-right:-8px;display:grid;place-items:center;background:none;border:0;color:var(--mute);cursor:pointer}.h-x:hover,.h-x:focus-visible{color:var(--ink)}
 </style>
 <style>body.ob-on>:not(#ob):not(.cf):not(#toast){visibility:hidden}
 #ob{position:fixed;inset:0;z-index:400;background:var(--bg);color:var(--ink);overflow:hidden}
@@ -3190,7 +3191,7 @@ ${wkGrid(wkS,{sl:1,copy:1})}
 ${fld('Pfad zur EA-Datei',inp('mt5Path',st.mt5Path,'type="text" placeholder="leer lassen = Standardpfad"'),'Standard unter Windows: ~/AppData/Roaming/MetaQuotes/Terminal/Common/Files/lifeos_mt5.json')}</details>`);
   else if(k==='allgemein')b=sForm(`<h3>Über dich</h3>
 <div class="fr">${fld('Dein Name',inp('name',st.name,'type="text" placeholder="optional"'))}${fld('Geburtsdatum',inp('birth',st.birth||'','type="date"'))}${fld('Lebenserwartung (Jahre)',inp('life',st.life||80,'type="number" min="1" max="120" step="1" inputmode="numeric"'))}</div>
-<h3>${tE('Modus','Mode')}</h3><label class="arow"><input type="hidden" name="duel_f" value="1"><input type="checkbox" name="duel" ${cfg().duel!==false?'checked':''}><span><b>${tE('Duell gegen','Duel against')} ${esc(plan().name||'Ich 2.0')}</b><small>${tE('Aus: Du siehst nur deinen eigenen Fortschritt.','Off: you only see your own progress.')}</small></span></label><div class="btns" style="margin:10px 0 14px"><button type="button" class="ghost" data-act="weg-neu">${tE('Richtung neu wählen','Choose a new direction')}</button></div>
+<h3>${tE('Modus','Mode')}</h3><label class="arow"><input type="hidden" name="duel_f" value="1"><input type="checkbox" name="duel" ${cfg().duel!==false?'checked':''}><span><b>${tE('Duell gegen','Duel against')} ${esc(plan().name||'Ich 2.0')}</b><small>${tE('Aus: Du siehst nur deinen eigenen Fortschritt.','Off: you only see your own progress.')}</small></span></label><label class="arow"><input type="checkbox" name="money" ${cfg().money===true?'checked':''}><span><b>${tE('Zeit in Euro umrechnen','Show time in euros')}</b><small>${tE('Nur ein Rechenbeispiel mit deinem Stundenlohn. Niemand zahlt oder bekommt Geld.','Only an example based on your hourly wage. Nobody pays or gets money.')}</small></span></label><div class="btns" style="margin:10px 0 14px"><button type="button" class="ghost" data-act="weg-neu">${tE('Richtung neu wählen','Choose a new direction')}</button></div>
 ${learnDoc()&&!toughV()?`<label class="arow"><input type="checkbox" name="learn" ${learnDoc().off?'':'checked'}><span><b>Einfacher Start</b><small>Funktionen schalten sich an deinen ersten Tagen nach und nach frei. Aus = alles sofort.</small></span></label>`:''}<p class="sp-k" style="margin:4px 0 8px;font-weight:700">Schwierigkeit</p><div class="lvlp hc-row" role="radiogroup" aria-label="Schwierigkeit">${[['leicht','Leicht',tE('60 % deines Plans reichen für einen guten Tag.','60 % of your plan makes a good day.')+(duelOn()?` ${esc(plan().name||'Ich 2.0')} macht nur, was in deiner Tagesroutine steht.`:'')],['mittel','Mittel',tE('80 % deines Plans müssen es sein.','It takes 80 % of your plan.')+(duelOn()?` ${esc(plan().name||'Ich 2.0')} nutzt zusätzlich jede freie halbe Stunde für deine Ziele.`:'')],['hard','Hardcore',tE('Nur ein voller Plan zählt.','Only a full plan counts.')+(duelOn()?' Und machst du 2 Stunden lang nichts, verlierst du einen Punkt. Schlaf, Arbeit und Pausen aus deinem Plan zählen nicht.':'')]].map(([v,l,sub])=>`<label class="arow lvl-o lvl-${v}"><input type="radio" name="level" value="${v}" ${lvlNow()===v?'checked':''}><span><b>${l}</b><small>${sub}</small></span></label>`).join('')}</div><p class="mute small" style="margin:6px 0 12px">Gilt ab heute. Vergangene Tage zählen weiter so wie damals.</p>
 ${!duelOn()?'':fld(`Sprüche von ${esc(plan().name||'Ich 2.0')}, wenn du hinten liegst`,sel('taunt',[['normal','Normal: je mehr Rückstand, desto härter'],['hart','Hart: böse, ohne Gnade'],['aus','Aus']],st.taunt||'normal'))}`);
   else if(k==='bereiche')b=sForm(`<p class="mute small" style="margin:0 0 8px">Ausgeschaltete Bereiche verschwinden aus der Leiste. Deine Daten bleiben.</p>${AREAS.map(([k,l,h])=>`<label class="arow"><input type="checkbox" name="area_${k}" ${ar[k]!==false?'checked':''}><span><b>${l}</b><small>${h}</small></span></label>`).join('')}`);
@@ -3553,7 +3554,7 @@ function vxScene(win,nm,g){const K='#0c0a13',stg=vxStage(g),lead=g>1?'ich':g<-1?
   const st=[[22,14],[48,30],[96,10],[150,12],[196,26],[222,12],[60,52],[210,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".8" style="fill:#fff;stroke:none;opacity:.5"/>`).join('');
   const lbl=lead?`${lead==='du'?'Du führst':esc(nm)+' führt'}: ${['offen','Treffer','angezählt','K.O.'][stg]}`:'Offener Kampf';
   let chg='';if(g!=null){chg=vxLast!=null&&vxLast!==stg?' vx-chg':'';vxLast=stg}
-  const mt=g!=null?vxMoneyTag(vxMoney()):'';
+  const mt=g!=null&&cfg().money===true?vxMoneyTag(vxMoney()):'';
   const vxOut=`${g!=null?'<div class="vx-sw">':''}<svg class="vx-scene vxst${stg}${chg}" viewBox="0 0 240 130"${g==null?' aria-hidden="true"':` role="button" tabindex="0" data-act="vx-tap" aria-label="${lbl}. Antippen für Details."`}><defs>
 <linearGradient id="vxk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#100d19"/><stop offset=".6" stop-color="#1b1530"/><stop offset="1" stop-color="#241b36"/></linearGradient>
 <linearGradient id="vxm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
@@ -3775,7 +3776,7 @@ function leadCard(){const t=today(),st0=appStart(),nm=esc(plan().name||'Ich 2.0'
 <p class="lead-p">${gap>0?`So viel wäre deine Zeit wert, die ${nm} dir voraus ist${perDay>=5&&tot.days>=3?`. Aufs Jahr gerechnet etwa <b class="neg">${eur(yearH*wage)}</b>`:''}.`:gap<0?`Du liegst vorne: Diese Zeit hast du gewonnen statt verschenkt.`:'Jede halbe Stunde Rückstand kostet dich die Hälfte deines Stundenlohns.'} ${+cf.wage>0?'':'Voreingestellt ist der Mindestlohn. Trag oben ein, was du wirklich verdienst.'}</p></div>`;
   return`<section class="panel sec lead tint" style="--tc:var(--neg);--tc2:var(--t-c084fc,#c084fc)"><div class="ph"><h3 class="h3i">${hic('flame','var(--neg)')}Vorsprung von ${nm}</h3></div><p class="lead-h">${head}</p><p class="mute small" style="margin:-6px 0 10px">Ein Punkt entspricht etwa 30 Minuten.</p>
 <details class="tmore" data-fold="lead-tab"${foldS['lead-tab']?' open':''}><summary>Tabelle: Woche, Monat, seit Start</summary><div class="ltw"><table class="ltab"><thead><tr><th></th><th>Du</th><th>${nm}</th><th>Rückstand</th><th>≈ Zeit</th></tr></thead><tbody>${rows.map(r=>{const g=r.ich-r.du,dm=g*30;return`<tr><th>${r.l}</th><td class="num">${r.du}</td><td class="num">${r.ich}</td><td class="num ${g>0?'neg':g<0?'pos':''}">${sg(g)}</td><td class="num ${dm>0?'neg':dm<0?'pos':''}">${hmS(dm)}</td></tr>`}).join('')}</tbody></table></div></details>
-${money}${proj}${life}</section>`}
+${cfg().money===true?money:''}${proj}${life}</section>`}
 /* ---------- Erinnerungen: Idealplan als Kalender-Datei (.ics) mit Alarm. iPhone fügt sie in Kalender ein ---------- */
 function icsText(o){const P=plan(),t=today(),BY=['MO','TU','WE','TH','FR','SA','SU'],now=new Date(),st=`${now.getUTCFullYear()}${pad(now.getUTCMonth()+1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
   const dt=(d,hm)=>d.replace(/-/g,'')+'T'+hm.replace(':','')+'00',esc2=x=>String(x).replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
@@ -4391,7 +4392,7 @@ function tauntLine(sc,cur,n){const mode=cfg().taunt||'normal';if(mode==='aus')re
       if(bad>=2)pool.push(`${bad}× Schlechtes Ich heute. Du gibst dir echt Mühe zu verlieren.`);
       if(h>=20&&lv>=2)pool.push(`Noch ${hm(left)}. Den Tag hast du verschenkt. Rette wenigstens den Rest.`);
       if(h>=17&&open)pool.push(`${open===1?'Eins deiner Top 3 ist':`${open} deiner Top 3 sind`} noch offen. Du schaffst nicht mal deine eigene Liste.`);
-      if(d>=3)pool.push(`${eu} Lebenszeit heute schon verschenkt. Und du machst einfach weiter so.`)}
+      if(d>=3)pool.push(`${cfg().money===true?eu:hm(d*30)} Lebenszeit heute schon verschenkt. Und du machst einfach weiter so.`)}
     else{if(n&&n.a==='scroll')pool.push('Du scrollst. Ich nicht.','Jede Minute Scrollen ist ein Punkt für mich.');
     if(cur&&!['schlaf','arbeit','frei'].includes(cur.b.a)&&lv>=2)pool.push(`Ich bin gerade bei: ${bName(cur.b)}. Und du?`);
     if(bad>=2)pool.push(`${bad}× Schlechtes Ich heute. Ich zähle mit.`);
@@ -4438,7 +4439,7 @@ function bilanzCard(){const t=today(),nm=esc(plan().name||'Ich 2.0'),sc=dayScore
   const cells=rec.slice(-13).map(x=>`<i class="${x.r}" title="${esc(dShort(x.d))}: ${x.r==='w'?'gewonnen':x.r==='l'?'verloren':x.r==='d'?'unentschieden':'keine Daten'}"></i>`).join('')+`<i class="t ${win==='du'?'w':win==='ich'?'l':''}" title="Heute (läuft)"></i>`;
   return`<section class="panel vxb tint" style="margin-bottom:16px;--tc:var(--t-c084fc,#c084fc);--tc2:var(--t-5eead4,#5eead4)"><div class="ph"><h3 class="h3i">${hic('chart','var(--t-c084fc,#c084fc)')}Bilanz · 30 Tage</h3><span class="small"><b style="color:var(--vdu)">${w}</b> ${w===1?'Sieg':'Siege'} · <b style="color:var(--vich)">${l}</b> ${l===1?'Niederlage':'Niederlagen'}${dr?` · ${dr} unentschieden`:''}</span></div>
 <div class="vxdays">${cells}</div>
-<p class="mute small" style="margin:8px 0 0">${w+l+dr?`${si.s?`Serie: ${si.s} ${si.s===1?'Sieg':'Siege'}${si.saved?` (${si.saved} Ausrutscher verziehen)`:''}`:'Gerade keine Siegesserie'}${best>si.s?` · Rekord: ${best}`:''}. Lila = dein Sieg, türkis = ${nm}. Ein verlorener Tag zwischen zwei Siegen bricht die Serie nicht.`:'Ab morgen siehst du hier, wer welchen Tag gewonnen hat. Lila = du, türkis = '+nm+'.'}</p></section>`}
+<p class="mute small" style="margin:8px 0 0">${w+l+dr?`${si.s?`Serie: ${si.s} ${si.s===1?'Sieg':'Siege'}${si.saved?` (${si.saved} Ausrutscher verziehen)`:''}`:'Gerade keine Siegesserie'}${best>si.s?` · Rekord: ${best}`:''}. Ein verlorener Tag zwischen zwei Siegen bricht die Serie nicht.`:'Ab morgen siehst du hier, wer welchen Tag gewonnen hat. Jeder Kasten ist ein Tag.'}</p></section>`}
 function badEditSheet(){const bl=badList();sheet('Schlechtes Ich',`${fld('Schlechte Gewohnheiten, eine pro Zeile',`<textarea name="list" rows="6" placeholder="z. B. Fast Food">${esc(bl.map(x=>x.name).join('\n'))}</textarea>`,'Alles, was dein schlechteres Ich tun würde. Jedes Mal gibt es einen Punkt für Ich 2.0.')}`,
   f=>{const names=String(f.get('list')||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30);const old=badList();
     const list=names.map(n=>{const o=old.find(x=>x.name===n);return o?{id:o.id,name:n}:{id:uid(),name:n.slice(0,40)}});put('meta',{id:'bad',list});toast('Gespeichert')},null,'Speichern')}
@@ -4531,7 +4532,7 @@ function vIch(){const t=today(),c=compare(t),P=plan(),nm=esc(P.name||'Ich 2.0');
 
 /* ---------- Verlauf: was du an den letzten Tagen gemacht hast ---------- */
 function histItems(d){const r=dayScoreC(d),day=dayDoc(d),X=D(),t=today(),L=[];
-  const add=(ic,col,txt,meta,neg)=>{if(txt)L.push({ic,col,txt:String(txt),meta:meta||'',neg})};
+  const add=(ic,col,txt,meta,neg,del)=>{if(txt)L.push({ic,col,txt:String(txt),meta:meta||'',neg,del})};
   r.N.top.forEach(x=>add('star','goal',x,'Top 3'));
   r.N.todo.forEach(x=>add('check','pos',x,'To-do'));
   for(const p of X.projects||[])for(const m of p.tasks||[])if(m&&m.done&&m.doneAt===d)add('check','acc',m.t||m.text||m.name,p.name||p.title||'Projekt');
@@ -4539,13 +4540,13 @@ function histItems(d){const r=dayScoreC(d),day=dayDoc(d),X=D(),t=today(),L=[];
   r.N.blocks.forEach(x=>add('check','acc',x,'Block'));
   r.N.habs.forEach(x=>add('check','pos',x,'Gewohnheit'));
   const lim=d===t?nowMin():1440,ks=[...new Set((day.sess||[]).map(x=>x.a))];
-  for(const k of ks){if(!ACTS[k])continue;const m=Math.round(actMin(d,k,lim));if(m<1)continue;const v=act(k),same=L.find(x=>x.meta==='Block'&&x.txt===v[0]);if(same){same.meta+=' · '+hm(m);continue}add(v[3],v[1],v[0],hm(m),k==='scroll')}
-  for(const g of X.gym||[])if(g.date===d)add('dumb','gym',g.title||'Training',(g.ex||[]).length?`${g.ex.length} ${g.ex.length===1?'Übung':'Übungen'}`:'Gym');
+  for(const k of ks){if(!ACTS[k])continue;const m=Math.round(actMin(d,k,lim));if(m<1)continue;const v=act(k),same=L.find(x=>x.meta==='Block'&&x.txt===v[0]);if(same){same.meta+=' · '+hm(m);same.del='s:'+k;continue}add(v[3],v[1],v[0],hm(m),k==='scroll','s:'+k)}
+  for(const g of X.gym||[])if(g.date===d)add('dumb','gym',g.title||'Training',(g.ex||[]).length?`${g.ex.length} ${g.ex.length===1?'Übung':'Übungen'}`:'Gym',false,'g:'+g.id);
   for(const p of prList())if(p.date===d)add('flame','gym',`PR: ${p.n} ${prTxt(+p.kg||0,+p.r)}`,'');
   for(const x of tmList())if(x.date===d)add('bolt','gym',`${x.n||'Zeit'} ${secTxt(+x.sec)}`,'Stoppuhr');
   if(r.N.extra.includes('Tagebuch'))add('pen','acc','Tagebuch geschrieben','');
-  r.N.bad.forEach(x=>add('cross','neg',x,'Schlechtes Ich',true));
-  const out=L.map(x=>`<li${x.neg?' class="neg"':''}><span class="hi" style="--c:var(--${x.col})">${svgI(x.ic,14,2)}</span><span class="ht">${esc(x.txt)}${x.meta?`<small>${esc(x.meta)}</small>`:''}</span></li>`);
+  {const bl=badList();Object.entries(day.bad||{}).filter(([,v])=>+v>0).forEach(([k,v])=>add('cross','neg',`${(bl.find(x=>x.id===k)||{}).name||'Schlechte Gewohnheit'}${+v>1?` ×${v}`:''}`,'Schlechtes Ich',true,'b:'+k))}
+  const out=L.map(x=>`<li${x.neg?' class="neg"':''}><span class="hi" style="--c:var(--${x.col})">${svgI(x.ic,14,2)}</span><span class="ht">${esc(x.txt)}${x.meta?`<small>${esc(x.meta)}</small>`:''}</span>${x.del?`<button type="button" class="h-x" data-act="hist-del" data-d="${d}" data-k="${esc(x.del)}" aria-label="${esc(x.txt)} ${enOn?'remove':'entfernen'}">${svgI('cross',16,2)}</button>`:''}</li>`);
   return{r,out}}
 function histCard(){const t=today(),nm=esc(plan().name||'Ich 2.0'),st=appStart();const days=[];for(let i=0;i<7;i++){const d=addD(t,-i);if(d<st&&i>0)break;days.push(d)}
   const row=(d,i)=>{const{r,out}=histItems(d),k='hist-'+d,op=k in foldS?foldS[k]:i<2,w=r.du>r.ich?'w':r.ich>r.du?'l':'';
@@ -4865,6 +4866,10 @@ function tHeroSolo(all,dn){const n=all.length,need=Math.max(0,Math.ceil(dayLim()
 const TONES=[['glut','Glut','Ember','#ff4314'],['rot','Rot','Red','#ff3347'],['pink','Pink','Pink','#ff5c9e'],['lila','Lila','Purple','#a985ff'],['blau','Blau','Blue','#4aa3ff'],['tuerkis','Türkis','Teal','#1fd0c4'],['gruen','Grün','Green','#3fd977'],['gold','Gold','Gold','#ffb52e']];
 const toneV=()=>TONES.some(x=>x[0]===cfg().tone)?cfg().tone:'glut',toneHex=()=>TONES.find(x=>x[0]===(document.documentElement.dataset.tone||'glut'))[3];
 const toneGrid=(v=toneV())=>`<div class="tones" role="radiogroup" aria-label="${tE('Farbe','Colour')}">${TONES.map(([k,l,e,c])=>`<label style="--c:${c}"><input type="radio" name="tone" value="${k}"${k===v?' checked':''}><i></i>${enOn?e:l}</label>`).join('')}</div>`;
+function histDel(d,key){const k=key.slice(2),U=()=>enOn?'Undo':'Rückgängig',M=enOn?'Entry removed':'Eintrag entfernt';
+  if(key[0]==='g'){const g=S.gym.find(x=>x.id===k);if(!g)return;const o=JSON.parse(JSON.stringify(g));del('gym',k);toast(M,()=>put('gym',o),U());return}
+  const old=rDay(d),n=JSON.parse(JSON.stringify(old));if(key[0]==='s')n.sess=(n.sess||[]).filter(x=>x.a!==k);else if(n.bad)delete n.bad[k];
+  put('days',n);toast(M,()=>put('days',old),U())}
 /* ---------- Stil „Redline“: schwarz, Knochenweiß, eine heiße Farbe. Fünf Seiten, jede mit einer Aufgabe ---------- */
 const toughV=()=>styleV()==='tough',tE=(d,e)=>enOn?e:d;
 const skew=(p,n=14,h=10)=>`<span class="sk" style="--h:${h}px" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<Math.round(Math.max(0,Math.min(1,p))*n)||i===0&&p>0?'on':''}"></i>`).join('')}</span>`;
@@ -5375,6 +5380,7 @@ document.addEventListener('click',async e=>{
   case'copy-scroll':try{await navigator.clipboard.writeText(SCROLL_URL);toast('Link kopiert')}catch(err){toast('Kopieren ging nicht. Markiere den Link von Hand.')}break;
   case'pc-start':if(dsk.perm!=='granted'){try{const r=await dsk.api.permissions.request(['full-access']);dsk.perm=r['full-access']}catch(err){}}if(dsk.perm==='granted')pcStart();else{toast('Ohne Zugriff kann die App die PC-Zeit nicht messen');render()}break;
   case'pc-stop':pcStop();break;
+  case'hist-del':histDel(b.dataset.d,b.dataset.k);break;
   case'undo':undoFn?.();undoFn=null;$('#toast').classList.remove('on');break;
   case'setup-start':demoBrowse=false;try{sessionStorage.removeItem('mf.demo');localStorage.setItem('mf.setupGo','1')}catch(err){}location.hash='heute';render(true);toTop();break;
   case'go-set':{const k=b.dataset.k;if(!$('#sheet').hidden)closeSheet();const pg=SET_FOLD[k];location.hash=pg&&setOn(pg)?'einstellungen/'+pg:'einstellungen';break}
@@ -5528,7 +5534,7 @@ document.addEventListener('submit',e=>{const f=e.target,k=f.dataset.form;if(!k)r
   if(k==='settings'){const old=S.meta.find(m=>m.id==='settings')||{};const base={...DEF,...old};const o={...base,id:'settings',setup:true};
     for(const key of ['name','ftmo','cur','start','mt5Path','workFrom','workTo','birth','taunt','lang']){const v=fd.get(key);if(v!=null)o[key]=String(v).trim()}
     for(const key of ['size','tgt','daily','max','minDays','gymGoal','cookGoal','life']){const v=fd.get(key);if(v!=null)o[key]=num(v)}
-    if(f.querySelector('[name=duel_f]'))o.duel=!!fd.get('duel');
+    if(f.querySelector('[name=duel_f]')){o.duel=!!fd.get('duel');o.money=!!fd.get('money')}
     if(f.querySelector('[name=level]')){const lv=fd.get('level')||'mittel',H={...(base.lvH||{})};if(lv!==lvlNow())H[today()]=lv;o.lvH=H;o.hardcore=lv==='hard';if(o.hardcore&&base.hardcore!==true)o.hcFrom=Date.now()}
     let lop=null;if(f.querySelector('[name=learn]')){const l=learnDoc(),on=!!fd.get('learn');if(l&&!!l.off===on)lop=['meta',{...l,off:!on}]}
     if(f.querySelector('[name=area_ich]')){o.areas={};for(const[a]of AREAS)o.areas[a]=!!fd.get('area_'+a)}
