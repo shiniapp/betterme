@@ -1782,7 +1782,7 @@ const lsG=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catc
 let ses=ONCL?null:lsG('mf.ses',null),sc=null,srvSubs={},srvBrd={},srvBusy=false,srvErr='',srvLast=0,srvT=0,srvDead=false,srvDev=null,srvFrHold=0,pendInv='';
 /* Link der Uhr-App im Garmin-Store. Leer = noch nicht veröffentlicht */
 const WATCH_URL='https://apps.garmin.com/apps/f441fca5-4718-433e-bb5b-be7b9fcf46cc';
-let srvWk='garmin';
+let srvWk='garmin',srvOb=0;
 const srvOn=()=>!ONCL&&!!ses;
 async function srvTok(force){if(!ses)throw Error('login');if(!force&&ses.exp-Date.now()>6e4)return ses.at;
   if(!srvTok.p)srvTok.p=(async()=>{const r=await fetch(SRV.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SRV.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:ses.rt})});
@@ -1822,7 +1822,7 @@ async function srvPull(){if(!srvOn()||srvBusy||srvDead)return;srvBusy=true;
     const dj=JSON.stringify(dl),chg=dj!==JSON.stringify(sc.daily)||JSON.stringify(dv)!==JSON.stringify(srvDev);sc.daily=dl;srvDev=dv;
     srvBd=Object.fromEntries(bd.map(x=>[x.user_id,x.data]));for(const[id,f]of Object.entries(srvBrd))f(srvSnap(id));
     if(Date.now()>srvFrHold){const L=frList(),add=fr.map(x=>x.friend_id).filter(x=>!L.some(f=>f.id===x));if(add.length){const m=S.meta.find(x=>x.id==='friends')||{id:'friends'};put('meta',{...m,id:'friends',list:[...L,...add.map(id=>({id,at:today()}))].slice(0,50)},true)}}
-    srvTicks();scSave();srvLast=Date.now();srvErr='';sqPull();if(first&&!ob&&!(sSet()&&sSet().setup)){obStart('weg');ob.d.name=ses.name}if(chg||first)render();srvFlush();remSync();if(!srvInv)srvApi('invite',{},true).then(r=>{if(r.code)srvInv=r.code})}
+    srvTicks();scSave();srvLast=Date.now();srvErr='';sqPull();if((first||!srvOb&&isEmpty())&&!ob&&!(sSet()&&sSet().setup)){srvOb=1;obStart('weg');ob.d.name=ses.name}if(chg||first)render();srvFlush();remSync();if(!srvInv)srvApi('invite',{},true).then(r=>{if(r.code)srvInv=r.code})}
   catch(e){srvErr='net';if(!sc.ok){COLLS.forEach(c=>loaded.add(c));note=enOn?'No connection to the server. Your data will load as soon as you are online.':'Keine Verbindung zum Server. Deine Daten kommen, sobald du online bist.';render()}if(srvDead)render()}
   finally{srvBusy=false}}
 let srvBd={},srvInv='';
@@ -1911,7 +1911,7 @@ const obPic=k=>{const R=(y,w,on,t)=>`<g transform="translate(40 ${y})"><rect wid
   return`<svg class="ob-pic" viewBox="0 0 300 240" aria-hidden="true"><rect width="300" height="240" rx="28" fill="var(--panel)"/>${g}</svg>`};
 function obStart(s='welcome'){ob={s,t:0,d:(ob&&ob.d)||{on:[],weg:'',lvl:'leicht',duel:false,wake:'07:00',sleep:'23:00',work:true,wd:[0,1,2,3,4],wf:'08:00',wt:'16:00',inv:pendInv||''}};obDraw()}
 function obEnd(){document.getElementById('ob')?.remove();document.body.classList.remove('ob-on');ob=null}
-const obSteps=()=>ob&&ob.neu?['weg','fokus','tag','haerte','gegner']:['konto','weg','fokus','tag','haerte','gegner','farbe','tut','push'];
+const obSteps=()=>ob&&ob.neu&&!ob.full?['weg','fokus','tag','haerte','gegner']:['konto','weg','fokus','tag','haerte','gegner','farbe','tut','push'];
 function obDraw(err=''){let el=document.getElementById('ob');if(!el){el=document.createElement('div');el.id='ob';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);document.body.classList.add('ob-on')}
   const E=(d,e)=>enOn?e:d,d=ob.d,s=ob.s,S0=obSteps(),i=S0.indexOf(s);
   const inpB=(n,v,a)=>`<input class="ob-in" name="${n}" value="${esc(v||'')}" ${a}>`;let h='',sub='',body='',cta=E('Weiter','Continue'),skip='';
@@ -1951,7 +1951,7 @@ async function obSubmit(f){if(ob.busy)return;const v=n=>String(f.elements[n]?.va
   if(s==='weg'){const k=(f.querySelector('[name=weg]:checked')||{}).value;if(!k)return bad(E('Wähl eine Richtung aus','Pick a direction'));if(k!==d.weg){d.weg=k;const W=WEGE.find(x=>x[0]===k);if(k!=='mix'||!ob.neu)d.on=[...W[6]]}return obNext()}
   if(s==='farbe'){const c=S.meta.find(m=>m.id==='settings')||{};put('meta',{...c,id:'settings',tone:d.tone||'glut'},true);themeApply();return obNext()}
   if(s==='haerte'){d.lvl=(f.querySelector('[name=lvl]:checked')||{}).value||'leicht';return obNext()}
-  if(s==='gegner'){d.geg=(f.querySelector('[name=geg]:checked')||{}).value||'';if(!d.geg){const m=document.querySelector('#ob .ob-e');if(m)m.textContent=enOn?'Pick one of the three.':'Wähl eins von den dreien.';return}const g=f.elements.gegn;d.nAlt=g.dataset.alt;d.nNeu=g.dataset.neu;d.nm=g.value;d.duel=d.geg!=='ohne';obSave();return ob.neu?obDone():obNext()}
+  if(s==='gegner'){d.geg=(f.querySelector('[name=geg]:checked')||{}).value||'';if(!d.geg){const m=document.querySelector('#ob .ob-e');if(m)m.textContent=enOn?'Pick one of the three.':'Wähl eins von den dreien.';return}const g=f.elements.gegn;d.nAlt=g.dataset.alt;d.nNeu=g.dataset.neu;d.nm=g.value;d.duel=d.geg!=='ohne';obSave();return ob.neu&&!ob.full?obDone():obNext()}
   if(s==='fokus'){d.on=SETUP_PICK.map(a=>a[0]).filter(k=>f.elements['a_'+k].checked);if(!d.on.length)return bad(E('Wähl mindestens eins aus','Pick at least one'));return obNext()}
   if(s==='tag'){d.wake=v('wake')||d.wake;d.sleep=v('sleep')||d.sleep;d.work=f.elements.work.checked;d.wd=[0,1,2,3,4,5,6].filter(j=>f.elements['wd'+j].checked);d.wf=v('wf')||d.wf;d.wt=v('wt')||d.wt;return obNext()}
   if(s==='tut'){if(ob.t<obTut().length-1){ob.t++;return obDraw()}return obNext()}
@@ -2031,6 +2031,17 @@ async function sqAct(a,b){const s=sqCur();
 if(!ONCL&&'serviceWorker'in navigator){let had=!!navigator.serviceWorker.controller,neu=false;const go=()=>{if(neu&&!ob&&$('#sheet').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')&&!document.body.classList.contains('fx-on')){neu=false;location.reload()}};
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){neu=true;go()}had=true});document.addEventListener('visibilitychange',()=>{if(!document.hidden){navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});go()}});setInterval(go,15000)}
 
+/* ---------- Personal Restart: alles wie beim ersten Mal erleben, zum Testen nach Updates ---------- */
+const rsCard=()=>{const E=(d,e)=>enOn?e:d,b=lsG('mf.restart',null),ok=b&&b.u===(ses?ses.id:'');
+  return seF('restart','<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>','Personal Restart',E('Die App nochmal von vorne starten','Start the app from the beginning again'),
+  `<p class="small" style="margin:0 0 12px">${E('Gut nach einem Update, wenn du alles Neue testen willst.','Good after an update, when you want to try everything new.')}</p><button type="button" class="pri" data-act="rs-ob" style="width:100%">${E('Einrichtung nochmal machen','Do the setup again')}</button><p class="mute small" style="margin:8px 0 16px">${E('Deine Einträge bleiben. Nur dein Plan wird neu gebaut.','Your entries stay. Only your plan is rebuilt.')}</p><button type="button" class="ghost" data-act="rs-all" style="width:100%">${E('Alles löschen und neu starten','Delete everything and restart')}</button><p class="mute small" style="margin:8px 0 0">${E('Wie am ersten Tag. Konto, Freunde, Gruppen und Uhr bleiben.','Like on day one. Account, friends, groups and watch stay.')}</p>${ok?`<button type="button" class="ghost" data-act="rs-undo" style="width:100%;margin-top:14px">${E('Letzten Restart zurücknehmen','Undo last restart')} (${esc(dShort(b.d))})</button>`:''}`)};
+const rsKeep=(c,id)=>c==='meta'&&['friends','account'].includes(id);
+function rsClear(){lsHold++;try{for(const c of COLLS)for(const x of [...S[c]])if(!rsKeep(c,x.id)){S[c]=S[c].filter(y=>y.id!==x.id);if(db)enqueue(c+'/'+x.id,()=>base.collection(c).doc(x.id).delete())}}finally{lsHold--;if(!db)lsSave()}scC={}}
+function rsOb(){const full=()=>{obNeu();if(ob){ob.full=true;obDraw()}};full()}
+function rsAll(){const E=(d,e)=>enOn?e:d;sheet(E('Wirklich alles löschen?','Really delete everything?'),`<p>${E('Plan, To-dos, Gewohnheiten, Ziele, Tagebuch, Trainings, Gewicht, Punkte und Einstellungen sind danach weg, auf allen deinen Geräten.','Plan, to-dos, habits, goals, journal, workouts, weight, points and settings will be gone, on all your devices.')}</p><p class="mute small">${E('Auf diesem Gerät merkt sich die App den alten Stand einmal, damit du den Restart zurücknehmen kannst.','This device keeps the old state once, so you can undo the restart.')}</p>`,
+  ()=>{const o={};for(const c of COLLS)o[c]=S[c].filter(x=>!rsKeep(c,x.id));try{localStorage.setItem('mf.restart',JSON.stringify({u:ses?ses.id:'',d:today(),s:o}))}catch(e){toast(E('Kein Platz für die Sicherung. Mach erst ein Backup unter App → Daten.','No room for the safety copy. Make a backup under App → Data first.'));return false}
+    const n=(ses&&ses.name)||cfg().name||'';setTimeout(()=>{rsClear();for(const k of['mf.fold','mf.setupGo','mf.tone','mf.tourDone'])localStorage.removeItem(k);foldS={};setPg='';location.hash='heute';themeApply();ob=null;obStart(ses?'weg':'welcome');ob.d.name=n;ob.full=true;obDraw()},0)},null,E('Alles löschen','Delete everything'))}
+function rsUndo(){const b=lsG('mf.restart',null);if(!b||b.u!==(ses?ses.id:''))return;const E=(d,e)=>enOn?e:d;sheet(E('Restart zurücknehmen?','Undo the restart?'),`<p>${E('Der alte Stand kommt zurück. Was du seit dem Restart eingetragen hast, geht dabei verloren.','The old state comes back. What you have entered since the restart is lost.')}</p>`,()=>{setTimeout(async()=>{rsClear();await bulk(COLLS.flatMap(c=>(b.s[c]||[]).map(x=>[c,x])));localStorage.removeItem('mf.restart');themeApply();location.hash='heute';render(true);toast(E('Alles wieder da','Everything is back'))},0)},null,E('Zurücknehmen','Undo'))}
 async function init(){
   if(!ONCL){document.title=APP_NAME;document.querySelectorAll('.brand').forEach(b=>{const t=[...b.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(t)t.nodeValue=APP_NAME});if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
   render();
@@ -5026,7 +5037,7 @@ function tSettings(G,foot){const H=new Set(T_P().map(x=>x[0])),R=T_ALL().filter(
   return tHead(tE('Einstellungen','Settings')).replace(/<(a|button)[^>]*class="ib[^>]*>[\s\S]*?<\/\1>/,'')+G.filter(x=>x[1].length).map(([l,r],i)=>seF('g'+i,sub[l][0],enOn?trP(l):l,sub[l][1],r.join(''))).join('')
    +(R.length?seF('more',I('book'),tE('Weitere Seiten','More pages'),tE('Nicht in deiner Leiste','Not in your bar'),links,'tm-m'):'')
    +`<button type="button" class="panel se se-1 tm-m" data-act="pg-sel"><span class="sm-i">${T_GEAR}</span><span class="sm-t"><b>${tE('Seiten auf dem Handy','Pages on your phone')}</b><small>${tE('Auswahl und Reihenfolge','Choice and order')}</small></span><span class="sm-ch" aria-hidden="true">${svgI('chev',16,2.2)}</span></button>`
-   +seF('share',I('share'),tE('App teilen','Share the app'),tE('An Freunde schicken, Home-Bildschirm','Send to friends, home screen'),`<div class="tb2"><button class="pri" data-act="app-share">${tE('An Freunde schicken','Send to friends')}</button><button class="ghost" data-act="home-how">Home-Bildschirm</button></div><p class="mute small" style="margin:12px 0 0">${L?tE('Deine Daten sind in deinem Konto gespeichert. Freunde sehen sie nicht.','Your data is stored in your account. Friends don’t see it.'):ONCL?tE('Jeder hat seine eigenen, privaten Daten.','Everyone has their own private data.'):tE('Ohne Konto liegen deine Daten nur auf diesem Gerät. Mach ab und zu ein Backup.','Without an account your data is only on this device. Make a backup now and then.')}</p>`)+foot}
+   +seF('share',I('share'),tE('App teilen','Share the app'),tE('An Freunde schicken, Home-Bildschirm','Send to friends, home screen'),`<div class="tb2"><button class="pri" data-act="app-share">${tE('An Freunde schicken','Send to friends')}</button><button class="ghost" data-act="home-how">Home-Bildschirm</button></div><p class="mute small" style="margin:12px 0 0">${L?tE('Deine Daten sind in deinem Konto gespeichert. Freunde sehen sie nicht.','Your data is stored in your account. Friends don’t see it.'):ONCL?tE('Jeder hat seine eigenen, privaten Daten.','Everyone has their own private data.'):tE('Ohne Konto liegen deine Daten nur auf diesem Gerät. Mach ab und zu ein Backup.','Without an account your data is only on this device. Make a backup now and then.')}</p>`)+(ONCL?'':rsCard())+foot}
 const ses0=()=>!ONCL&&typeof ses!=='undefined'&&!!ses;
 /* Unterseiten: Abschnitte mit Ueberschrift ebenfalls zuklappen */
 function tFold(){const M=document.querySelector('main');if(!toughV()||view!=='einstellungen'||!setPg||M.querySelector('.se-s'))return;
@@ -5643,6 +5654,9 @@ document.addEventListener('click',async e=>{
   case'acc-del':accDel();break;
   case'push-test':pushTest();break;
   case'w-kind':srvWk=b.dataset.k;render(true);break;
+  case'rs-ob':rsOb();break;
+  case'rs-all':rsAll();break;
+  case'rs-undo':rsUndo();break;
   case'ap-go':apGo();break;
   case'ap-copy':apCopy(b.dataset.w==='k'?apKey():APPLE_URL(),b);break;
   case'fit-go':fitGo();break;
