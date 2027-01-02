@@ -1,7 +1,7 @@
 {
  "name": "YI Better",
  "short_name": "YI Better",
- "description": "Jeden Tag ein Kampf gegen dein besseres Ich.",
+ "description": "Werde jeden Tag ein Stück besser als gestern.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
