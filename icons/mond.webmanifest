@@ -1,0 +1,38 @@
+{
+ "name": "YI Better",
+ "short_name": "YI Better",
+ "description": "Jeden Tag ein Kampf gegen dein besseres Ich.",
+ "start_url": "../",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1b1b1c",
+ "theme_color": "#1b1b1c",
+ "lang": "de",
+ "icons": [
+  {
+   "src": "mond-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "mond-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "mond-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "mond-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
